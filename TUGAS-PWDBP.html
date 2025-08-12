@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Form Biodata Lengkap</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        fieldset {
+            width: 300px;
+        }
+        legend {
+            color: yellow; /* Warna kuning untuk teks BIODATA */
+            font-weight: bold;
+        }
+        label {
+            display: inline-block;
+            width: 100px;
+        }
+        .nama { color: blue; }
+        .alamat { color: orange; }
+        .telepon { color: green; }
+        .password { color: red; }
+        img, video {
+            margin-top: 10px;
+            max-width: 100%;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Tulisan bergerak -->
+    <marquee behavior="scroll" direction="left" scrollamount="5">
+        <h1 style="color: orange;">Demo Membuat Kontrol TEXT</h1>
+    </marquee>
+
+    <fieldset>
+        <legend>BIODATA</legend>
+
+        <form>
+            <label class="nama">Nama:</label>
+            <input type="text" name="nama"><br><br>
+
+            <label class="alamat">Alamat:</label>
+            <input type="text" name="alamat"><br><br>
+
+            <label class="telepon">No.telepon:</label>
+            <input type="tel" name="telepon"><br><br>
+
+            <label class="password">Password:</label>
+            <input type="password" name="password"><br><br>
+
+            <p>Hobi:</p>
+            <input type="checkbox" name="hobi" value="game"> Main game<br>
+            <input type="checkbox" name="hobi" value="olahraga"> Olahraga<br>
+            <input type="checkbox" name="hobi" value="menggambar"> Menggambar<br><br>
+
+            <label>Jenis Kelamin:</label>
+            <select name="jk">
+                <option value="laki">Laki-laki</option>
+                <option value="perempuan">Perempuan</option>
+            </select><br><br>
+
+            <label>Deskripsi Diri:</label><br>
+            <textarea name="deskripsi" rows="5" cols="30"></textarea><br><br>
+
+            <label>Upload Foto:</label>
+            <input type="file" name="foto" accept="image/*" onchange="previewImage(event)"><br>
+            <img id="previewImg" style="display:none;"><br><br>
+
+            <label>Upload Video:</label>
+            <input type="file" name="video" accept="video/*" onchange="previewVideo(event)"><br>
+            <video id="previewVideo" controls style="display:none;"></video><br><br>
+
+            <input type="submit" value="Submit">
+            <input type="reset" value="Reset" onclick="resetPreview()">
+        </form>
+    </fieldset>
+
+    <script>
+        function previewImage(event) {
+            const img = document.getElementById('previewImg');
+            img.src = URL.createObjectURL(event.target.files[0]);
+            img.style.display = 'block';
+        }
+
+        function previewVideo(event) {
+            const video = document.getElementById('previewVideo');
+            video.src = URL.createObjectURL(event.target.files[0]);
+            video.style.display = 'block';
+        }
+
+        function resetPreview() {
+            document.getElementById('previewImg').style.display = 'none';
+            document.getElementById('previewVideo').style.display = 'none';
+        }
+    </script>
+
+</body>
+</html>
